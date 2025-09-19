@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Paw Adoption Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Floating paws (decorative) -->
+  <div class="floating-paws">
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+    <span>🐾</span>
+  </div>
+  <!-- Animated cat and dog fighting background -->
+  <div class="catdog-fight-bg">
+    <img class="cat" src="https://img.icons8.com/emoji/96/cat-emoji.png" alt="Cat" />
+    <img class="dog" src="https://img.icons8.com/emoji/96/dog-emoji.png" alt="Dog" />
+  </div>
+  <header>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Adopt</a>
+      <a href="#">Upload</a>
+      <a href="#">Gallery</a>
+    </nav>
+    <button id="darkToggle" class="dark-toggle-btn" title="Toggle day/night">
+      <img class="toggle-icon" id="toggleIcon" src="https://img.icons8.com/emoji/48/crescent-moon-emoji.png" alt="Theme" />
+    </button>
+    <button id="signupBtn" class="signup-btn" title="Sign Up / Login">
+      <span>Sign<br>Up</span>
+    </button>
+    <button id="showRequestsBtn" style="display:none;margin-left:1em;">Show Requests</button>
+    <span id="adminLabel" style="display:none; margin-left:1em; color:#44cb92; font-weight:700;">Admin</span>
+  </header>
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Adopt a Friend, Save a Life!</h2>
+      <p>Find your purrfect companion or upload a pet for adoption.<br>
+         Only admin can mark pets as adopted. Explore below!</p>
+      <button class="btn" onclick="openUploadModal()">Upload a Pet</button>
+    </div>
+    <div class="hero-img">
+      <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&w=400" alt="Hero puppy & kitten" />
+    </div>
+  </section>
+  <div class="divider">
+    <svg width="100%" height="60" viewBox="0 0 1440 60" preserveAspectRatio="none">
+      <path fill="#ffe5e5" d="M0,20 C480,80 960,0 1440,40 L1440,60 L0,60 Z"></path>
+    </svg>
+  </div>
+  <section class="pets">
+    <h2>Available Pets</h2>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search by name or type...">
+    </div>
+    <div class="pet-grid" id="petGrid"></div>
+  </section>
+  <section class="gallery">
+    <h2>Happy Tails Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://images.pexels.com/photos/45170/kittens-cat-cat-puppy-rush-45170.jpeg?auto=compress&w=400" alt="gallery1" />
+      <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&w=400" alt="gallery2" />
+      <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&w=400" alt="gallery3" />
+    </div>
+  </section>
+
+  <!-- Adoption Requests JSON (for admin) -->
+  <section class="requests-section" id="requestsSection" style="display:none;">
+    <h2>Adoption Requests (JSON)</h2>
+    <pre id="requestsJson" style="background:#222;color:#fff;border-radius:1em;padding:1em;overflow-x:auto;"></pre>
+  </section>
+
+  <!-- Upload Modal -->
+  <div class="modal" id="uploadModal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeUploadModal()">&times;</span>
+      <h2>Upload a Pet</h2>
+      <form id="uploadForm">
+        <input type="text" name="petName" placeholder="Pet Name" required>
+        <input type="text" name="animalType" placeholder="Type (Dog/Cat...)" required>
+        <input type="number" name="age" placeholder="Age in years" required>
+        <input type="text" name="location" placeholder="Location" required>
+        <input type="text" name="description" placeholder="Short Description" maxlength="100">
+        <input type="text" name="contact" placeholder="Contact (optional)">
+        <input type="file" name="petImage" accept="image/*" required>
+        <button type="submit">Upload</button>
+        <div id="uploadSuccess" style="display:none;color:#44cb92;margin-top:1em;">Pet uploaded successfully!</div>
+      </form>
+    </div>
+  </div>
+  <!-- Signup/Login Modal -->
+  <div class="modal" id="signupModal">
+    <div class="modal-content">
+      <span id="signupClose" class="close-btn">&times;</span>
+      <h2 id="signupTitle">Sign Up</h2>
+      <form id="signupForm">
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Password" required>
+        <button type="submit">Continue</button>
+        <div id="signupError" style="display:none;color:#ff4e8e;margin-top:1em;"></div>
+        <div id="signupSuccess" style="display:none;color:#44cb92;margin-top:1em;">Success!</div>
+      </form>
+      <button id="toggleSignup" style="margin-top:1em;background:transparent;color:#ff4e8e;border:none;">Already have an account? Login</button>
+    </div>
+  </div>
+  <!-- Adoption Modal -->
+  <div class="modal" id="adoptModal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>Adoption Request</h2>
+      <form id="adoptionForm" data-pet-idx="">
+        <input type="text" name="yourName" placeholder="Your Name" required>
+        <input type="email" name="yourEmail" placeholder="Your Email" required>
+        <button type="submit">Send Request</button>
+        <div id="adoptSuccess" style="display:none;color:#44cb92;margin-top:1em;">Request sent! The shelter will contact you.</div>
+      </form>
+    </div>
+  </div>
+  <footer>
+    &copy; 2025 Paw Portal &mdash; Adopt, don't shop! 🐾
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
